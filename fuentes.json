@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "inventoryDate": "2026-10-06",
+  "scope": "Inventario inicial; no equivale a lectura completa ni aprobacion clinica",
+  "sources": [
+    {
+      "id": "iccms-guia-2014",
+      "path": "5928471279874094808086.pdf",
+      "sha256": "e8d3cb4f9fd68b096f7134fa0b1bd11746ebbd34f016ca9981b5a98cfd38f579",
+      "title": "Guia ICCMS para clinicos y educadores",
+      "publicationYear": 2014,
+      "pages": 84,
+      "reviewStatus": "inspeccion-inicial",
+      "redistributionPermission": "no-verificado"
+    },
+    {
+      "id": "dental-caries-2015",
+      "path": "ole-fejerskov-bente-nyvad-edwina-kidd-eds-dental-caries-the-disease-and-its-clinical-management-wiley-blackwell-2015_compress.pdf",
+      "sha256": "0bf7e35d4b1ed48a93f9bee2b24ed9c3092c994f9deb1733ba37914d12c62061",
+      "title": "Dental Caries: The Disease and Its Clinical Management",
+      "publicationYear": 2015,
+      "edition": 3,
+      "pages": 481,
+      "reviewStatus": "inspeccion-inicial",
+      "redistributionPermission": "no-verificado"
+    },
+    {
+      "id": "caries-principios",
+      "path": "Caries_Dental_principios_y_procedimiento.pdf",
+      "sha256": "68583c490a050be5385aaedbdf8bb5e06c9c5802ff8ed1430a2a05b2608daf21",
+      "title": null,
+      "publicationYear": null,
+      "pages": 173,
+      "reviewStatus": "pendiente-lectura-visual",
+      "redistributionPermission": "no-verificado",
+      "notes": "Primeras seis paginas sin texto extraible; confirmar titulo y edicion"
+    },
+    {
+      "id": "notas-cario",
+      "path": "Cario.pdf",
+      "sha256": "7ae3a0f5beb57b0b031927840491eff73f6eb191e0d12b93c9a94843d00305b4",
+      "title": "Cario",
+      "publicationYear": null,
+      "pages": 27,
+      "reviewStatus": "inspeccion-inicial",
+      "redistributionPermission": "no-verificado",
+      "notes": "Notas con texto parcial extraible; autoria y fecha editorial no confirmadas"
+    },
+    {
+      "id": "ilerna-black",
+      "url": "https://www.ilerna.es/blog/clasificacion-cavidades-dentales-black",
+      "title": "Clasificacion de Black: Que es",
+      "author": "ILERNA",
+      "updatedDate": "2024-08-20",
+      "consultedDate": "2026-10-06",
+      "reviewStatus": "pendiente-contraste",
+      "redistributionPermission": "no-verificado",
+      "notes": "Revisar terminologia de clases III y IV; fuente complementaria, no pensum"
+    },
+    {
+      "id": "oms-salud-oral-2025",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/oral-health",
+      "title": "Oral health",
+      "author": "Organizacion Mundial de la Salud",
+      "updatedDate": "2025-03-17",
+      "consultedDate": "2026-10-06",
+      "reviewStatus": "secciones-consultadas",
+      "redistributionPermission": "solo-sintesis-original-y-enlace",
+      "notes": "Dental caries (tooth decay) y Prevention; usada para mecanismo y principios preventivos generales"
+    }
+  ],
+  "linkFiles": [
+    {
+      "path": "enlaces.txt",
+      "sha256": "70aca6735edbd40d6c8ba14dc0eb197fc8f073c70da6a1f1ae8707ee859cc412"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+---
+import '@fontsource-variable/source-sans-3'
+import '@fontsource-variable/literata'
+import '../styles/global.css'
+import StudyApp from '../components/StudyApp'
+const { route = '', title = 'Cariología' } = Astro.props
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#24614e" />
+    <meta name="description" content="Un espacio de autoestudio de cariología con lecturas documentadas, práctica, tarjetas y simulacros." />
+    <title>{title} · OdontoEstudio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <StudyApp route={route} client:load />
+    <noscript><p class="noscript-notice">Activa JavaScript para responder actividades y guardar tu progreso. Las lecturas están disponibles en esta página.</p></noscript>
+  </body>
+</html>

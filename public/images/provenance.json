@@ -1,0 +1,11 @@
+{
+  "author": "OdontoEstudio",
+  "method": "Esquemas vectoriales originales rasterizados con Sharp",
+  "license": "CC BY 4.0",
+  "source": "Guia ICCMS 2014, tablas 2 y 3 para conceptos, sin copiar figuras",
+  "assets": [
+    "tooth-section.png",
+    "lesion-spectrum.png"
+  ],
+  "diagnosticUse": false
+}
