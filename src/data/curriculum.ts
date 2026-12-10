@@ -4,9 +4,11 @@ import clasificacion from '../content/lessons/clasificacion.md?raw'
 import actividad from '../content/lessons/actividad.md?raw'
 import riesgo from '../content/lessons/riesgo.md?raw'
 import prevencion from '../content/lessons/prevencion.md?raw'
-import { questionSchema, type Question, type Reference } from '../lib/schema'
+import { type Question, type Reference } from '../lib/schema'
+import { makeQuestion, type Source, type Topic } from './helpers'
+import { subjects } from './subjects-meta'
 
-export const sources = [
+const baseSources: Source[] = [
   { id: 'iccms-guia-2014', title: 'Guía ICCMS para clínicos y educadores', author: 'Pitts, Ismail, Martignon y colaboradores', year: '2014', url: 'https://www.iccms-web.com/', note: 'Documento proporcionado por la estudiante. Localizadores por página del PDF; el portal se enlaza como sitio institucional, no como copia del archivo.', pages: 84 },
   { id: 'oms-salud-oral-2025', title: 'Oral health', author: 'Organización Mundial de la Salud', year: '2025', url: 'https://www.who.int/news-room/fact-sheets/detail/oral-health', note: 'Consultado el 6 de octubre de 2026. Secciones Dental caries y Prevention.', pages: null },
 ]
@@ -14,25 +16,17 @@ export const sources = [
 const guide = (pdfPage: number, locator: string): Reference => ({ sourceId: 'iccms-guia-2014', pdfPage, locator })
 const who: Reference = { sourceId: 'oms-salud-oral-2025', locator: 'Dental caries (tooth decay) y Prevention' }
 
-export const topics = [
-  { id: 'proceso', title: 'Entender el proceso de caries', shortTitle: 'El proceso de caries', unit: 'Fundamentos', minutes: 6, summary: 'De la placa y los azúcares a la lesión: conecta el mecanismo con sus factores modificables.', objectives: ['Explicar el papel de placa, azúcares y ácidos', 'Distinguir lesión de cavidad', 'Reconocer factores modificables'], lesson: proceso, references: [who, guide(10, 'Metas de ICCMS')], image: '/images/tooth-section.png' },
-  { id: 'deteccion', title: 'Detección y evaluación', shortTitle: 'Detección y evaluación', unit: 'Evaluación de lesiones', minutes: 7, summary: 'Qué aporta el examen visual y qué puede —y no puede— decir una radiografía.', objectives: ['Separar detección, evaluación y diagnóstico', 'Identificar condiciones del examen', 'Reconocer límites de la radiografía'], lesson: deteccion, references: [guide(18, '2.2.2 Clasificación de las lesiones'), guide(20, '2.2.2.2 Clasificación radiográfica'), guide(24, '2.3.1 Diagnóstico ICCMS')], image: '/images/tooth-section.png' },
-  { id: 'clasificacion', title: 'Clasificación ICDAS e ICCMS', shortTitle: 'Clasificación ICDAS / ICCMS', unit: 'Evaluación de lesiones', minutes: 8, summary: 'Superficie sana, lesión inicial, moderada y severa: organiza los códigos sin confundir sus signos.', objectives: ['Relacionar códigos y categorías combinadas', 'Diferenciar ruptura de esmalte y dentina visible', 'Separar severidad de actividad'], lesson: clasificacion, references: [guide(19, 'Tabla 2: categorías combinadas'), guide(25, 'Tabla 6: diagnóstico y actividad')], image: '/images/lesion-spectrum.png' },
-  { id: 'actividad', title: 'Actividad de la lesión', shortTitle: 'Actividad de la lesión', unit: 'Evaluación de lesiones', minutes: 7, summary: 'Integra brillo, textura y retención de placa. Un color aislado no cuenta toda la historia.', objectives: ['Reconocer signos concordantes de actividad', 'Reconocer signos de detención', 'Evitar conclusiones basadas solo en color'], lesson: actividad, references: [guide(23, 'Tabla 5: características de actividad'), guide(24, 'Síntesis diagnóstica')], image: '/images/tooth-section.png' },
-  { id: 'riesgo', title: 'Riesgo y síntesis de información', shortTitle: 'Riesgo de caries', unit: 'Prevención y cuidado', minutes: 6, summary: 'Distingue la información del paciente de la información de una lesión y aprende a integrarlas.', objectives: ['Distinguir riesgo del paciente y actividad de lesión', 'Reconocer niveles de riesgo', 'Comprender el papel de la síntesis'], lesson: riesgo, references: [guide(17, 'Tabla 1: estado de riesgo'), guide(18, 'Matriz de probabilidad y riesgo'), guide(24, 'Elemento 3: síntesis')], image: '/images/tooth-section.png' },
-  { id: 'prevencion', title: 'Prevención y cuidado conservador', shortTitle: 'Prevención y conservación', unit: 'Prevención y cuidado', minutes: 6, summary: 'Las metas de ICCMS y las medidas preventivas generales, sin convertir el repaso en prescripción.', objectives: ['Explicar conservación de estructura', 'Relacionar prevención y control de riesgo', 'Reconocer la función del seguimiento'], lesson: prevencion, references: [guide(10, 'Metas de ICCMS'), guide(11, 'Principios de implementación'), who], image: '/images/tooth-section.png' },
+const cariologiaTopics: Topic[] = [
+  { id: 'proceso', subject: 'cariologia', title: 'Entender el proceso de caries', shortTitle: 'El proceso de caries', unit: 'Fundamentos', minutes: 6, summary: 'De la placa y los azúcares a la lesión: conecta el mecanismo con sus factores modificables.', objectives: ['Explicar el papel de placa, azúcares y ácidos', 'Distinguir lesión de cavidad', 'Reconocer factores modificables'], lesson: proceso, references: [who, guide(10, 'Metas de ICCMS')], image: '/images/tooth-section.png' },
+  { id: 'deteccion', subject: 'cariologia', title: 'Detección y evaluación', shortTitle: 'Detección y evaluación', unit: 'Evaluación de lesiones', minutes: 7, summary: 'Qué aporta el examen visual y qué puede —y no puede— decir una radiografía.', objectives: ['Separar detección, evaluación y diagnóstico', 'Identificar condiciones del examen', 'Reconocer límites de la radiografía'], lesson: deteccion, references: [guide(18, '2.2.2 Clasificación de las lesiones'), guide(20, '2.2.2.2 Clasificación radiográfica'), guide(24, '2.3.1 Diagnóstico ICCMS')], image: '/images/tooth-section.png' },
+  { id: 'clasificacion', subject: 'cariologia', title: 'Clasificación ICDAS e ICCMS', shortTitle: 'Clasificación ICDAS / ICCMS', unit: 'Evaluación de lesiones', minutes: 8, summary: 'Superficie sana, lesión inicial, moderada y severa: organiza los códigos sin confundir sus signos.', objectives: ['Relacionar códigos y categorías combinadas', 'Diferenciar ruptura de esmalte y dentina visible', 'Separar severidad de actividad'], lesson: clasificacion, references: [guide(19, 'Tabla 2: categorías combinadas'), guide(25, 'Tabla 6: diagnóstico y actividad')], image: '/images/lesion-spectrum.png' },
+  { id: 'actividad', subject: 'cariologia', title: 'Actividad de la lesión', shortTitle: 'Actividad de la lesión', unit: 'Evaluación de lesiones', minutes: 7, summary: 'Integra brillo, textura y retención de placa. Un color aislado no cuenta toda la historia.', objectives: ['Reconocer signos concordantes de actividad', 'Reconocer signos de detención', 'Evitar conclusiones basadas solo en color'], lesson: actividad, references: [guide(23, 'Tabla 5: características de actividad'), guide(24, 'Síntesis diagnóstica')], image: '/images/tooth-section.png' },
+  { id: 'riesgo', subject: 'cariologia', title: 'Riesgo y síntesis de información', shortTitle: 'Riesgo de caries', unit: 'Prevención y cuidado', minutes: 6, summary: 'Distingue la información del paciente de la información de una lesión y aprende a integrarlas.', objectives: ['Distinguir riesgo del paciente y actividad de lesión', 'Reconocer niveles de riesgo', 'Comprender el papel de la síntesis'], lesson: riesgo, references: [guide(17, 'Tabla 1: estado de riesgo'), guide(18, 'Matriz de probabilidad y riesgo'), guide(24, 'Elemento 3: síntesis')], image: '/images/tooth-section.png' },
+  { id: 'prevencion', subject: 'cariologia', title: 'Prevención y cuidado conservador', shortTitle: 'Prevención y conservación', unit: 'Prevención y cuidado', minutes: 6, summary: 'Las metas de ICCMS y las medidas preventivas generales, sin convertir el repaso en prescripción.', objectives: ['Explicar conservación de estructura', 'Relacionar prevención y control de riesgo', 'Reconocer la función del seguimiento'], lesson: prevencion, references: [guide(10, 'Metas de ICCMS'), guide(11, 'Principios de implementación'), who], image: '/images/tooth-section.png' },
 ]
 
-function makeQuestion(topicId: string, suffix: string, prompt: string, answer: string, why: string, distractors: [string, string][], reference: Reference, difficulty: Question['difficulty'] = 'fundamentos'): Question {
-  const id = `${topicId}-${suffix}`
-  return questionSchema.parse({
-    id, topicId, version: 1, prompt, difficulty, correctOptionId: `${id}-0`, explanation: why,
-    options: [[answer, why], ...distractors].map(([text, explanation], index) => ({ id: `${id}-${index}`, text, explanation })),
-    references: [reference], status: 'verificado-contra-fuentes',
-  })
-}
 
-export const questions: Question[] = [
+const baseQuestions: Question[] = [
   makeQuestion('proceso', '01', 'Según la OMS, ¿qué transforma los azúcares libres en ácidos sobre el diente?', 'La placa dental', 'La OMS describe la conversión de azúcares en ácidos por la placa presente en la superficie dental.', [['El esmalte por sí solo', 'El esmalte es un tejido afectado; no es el agente descrito que convierte los azúcares.'], ['Una radiografía', 'La imagen no participa en el proceso biológico.']], who),
   makeQuestion('proceso', '02', '¿Cuál de estos alimentos contiene azúcares libres según la definición de la OMS?', 'La miel', 'La definición incluye los azúcares presentes naturalmente en miel, jarabes y zumos.', [['Solo los dulces sólidos pueden contenerlos', 'La definición no se limita a alimentos sólidos.'], ['Ningún alimento de origen natural', 'La OMS incluye expresamente miel y otros productos.']], who),
   makeQuestion('proceso', '03', '¿Qué relación describe mejor caries y cavidad?', 'La cavidad puede ser una manifestación del proceso de caries', 'ICCMS contempla lesiones iniciales sin ruptura de superficie, además de estadios cavitados.', [['Toda lesión inicial es una cavidad con dentina visible', 'La categoría inicial no presenta ruptura ni dentina visible.'], ['Solo existe caries cuando hay una restauración', 'Una restauración no define el inicio de la enfermedad.']], guide(19, 'Tabla 2')),
@@ -74,6 +68,15 @@ export const questions: Question[] = [
   makeQuestion('prevencion', '05', '¿Es una restauración el único componente del manejo ICCMS?', 'No, también incluye prevención y control del proceso', 'El enfoque conserva estructura y considera prevención, riesgo y seguimiento.', [['Sí, el sistema solo describe restauraciones', 'Deja fuera metas explícitas y manejo no operatorio.'], ['Sí, se omite la información del paciente', 'La información del paciente forma parte del sistema.']], guide(10, 'Metas de ICCMS'), 'aplicacion'),
   makeQuestion('prevencion', '06', '¿Se debe inventar un intervalo de revisión a partir de un código aislado?', 'No, el seguimiento requiere contexto y evaluación de riesgo', 'La guía relaciona intervalos apropiados con riesgo, monitoreo y revisión.', [['Sí, todos los códigos tienen siempre el mismo intervalo', 'El enfoque es personalizado y ajustado al riesgo.'], ['Sí, el color sustituye toda la evaluación', 'El color no integra riesgo, severidad y actividad.']], guide(10, 'Metas y seguimiento'), 'aplicacion'),
 ]
+
+type SubjectModule = { topics?: Topic[]; questions?: Question[]; sources?: Source[] }
+const modules = Object.values(import.meta.glob<SubjectModule>('./subjects/*.ts', { eager: true }))
+const subjectOrder = subjects.map(subject => subject.id)
+
+export const sources: Source[] = [...baseSources, ...modules.flatMap(module => module.sources ?? [])]
+export const topics: Topic[] = [...cariologiaTopics, ...modules.flatMap(module => module.topics ?? [])]
+  .sort((a, b) => subjectOrder.indexOf(a.subject) - subjectOrder.indexOf(b.subject))
+export const questions: Question[] = [...baseQuestions, ...modules.flatMap(module => module.questions ?? [])]
 
 export const cards = topics.flatMap(topic => questions.filter(question => question.topicId === topic.id).slice(0, topic.id === 'proceso' ? 10 : 4).map(question => ({
   id: `card-${question.id}`, topicId: topic.id, front: question.prompt,

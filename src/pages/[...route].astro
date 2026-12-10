@@ -3,8 +3,8 @@ import Layout from '../layouts/Layout.astro'
 import { topics } from '../data/curriculum'
 export function getStaticPaths() {
   return [
-    ...topics.map(topic => ({ params: { route: `cariologia/${topic.id}` }, props: { title: topic.title } })),
-    ...[{ route: 'simulacro', title: 'Simulacro' }, { route: 'progreso', title: 'Mi progreso' }, { route: 'fuentes', title: 'Fuentes y alcance' }, { route: 'cariologia', title: 'Cariología' }].map(item => ({ params: { route: item.route }, props: { title: item.title } })),
+    ...topics.map(topic => ({ params: { route: `${topic.subject}/${topic.id}` }, props: { title: topic.title } })),
+    ...[{ route: 'simulacro', title: 'Simulacro' }, { route: 'progreso', title: 'Mi progreso' }, { route: 'fuentes', title: 'Fuentes y alcance' }, { route: 'cariologia', title: 'Biblioteca de estudio' }].map(item => ({ params: { route: item.route }, props: { title: item.title } })),
   ]
 }
 ---

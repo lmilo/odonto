@@ -20,7 +20,7 @@ test('lectura, practica y tarjetas conservan progreso al recargar', async ({ pag
   await page.getByRole('button', { name: 'Ver respuesta' }).click()
   await page.getByRole('button', { name: 'La recuerdo' }).click()
   await page.goto('/progreso')
-  await expect(page.locator('.progress-summary > div').nth(1)).toContainText('1 / 30')
+  await expect(page.locator('.progress-summary > div').nth(1)).toContainText(/^1 \/ \d+/)
 })
 
 test('simulacro guarda orden, puntua y muestra explicaciones al terminar', async ({ page }) => {
@@ -81,7 +81,7 @@ test('respaldo invalido no cambia datos; exportacion e importacion son funcional
   await page.locator('input[type=file]').setInputFiles({ name: 'valid.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(exported)) })
   await expect(page.getByRole('status')).toContainText('Respaldo importado')
   await page.reload()
-  await expect(page.locator('.progress-summary > div').first()).toContainText('1 / 6')
+  await expect(page.locator('.progress-summary > div').first()).toContainText(/^1 \/ \d+/)
 })
 
 test('se puede estudiar sin almacenamiento disponible', async ({ page }) => {
@@ -139,7 +139,7 @@ test('interfaz responsive, imagenes y accesibilidad en escritorio y celular', as
     await page.evaluate(key => localStorage.removeItem(key), storageKey)
     await page.reload()
     await page.evaluate(async () => { await document.fonts.ready })
-    await expect(page.getByRole('heading', { name: 'Cariología', level: 1 })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Biblioteca de estudio', level: 1 })).toBeVisible()
     await expect(page.getByText('Empieza por los fundamentos')).toBeVisible()
     await expect(page.getByRole('link', { name: 'Estudiar tema' })).toHaveAttribute('href', '/cariologia/proceso')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -168,4 +168,38 @@ test('interfaz responsive, imagenes y accesibilidad en escritorio y celular', as
   expect(errors).toEqual([])
   const files = await readdir('dist', { recursive: true })
   expect(files.filter(file => /\.(pdf|env)$/i.test(file))).toEqual([])
+})
+
+test('navegación por materias: catálogo, lección con fuentes y aviso de salud', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+  page.on('pageerror', error => errors.push(error.message))
+  await page.goto('/')
+  await expect(page.getByRole('note', { name: 'Aviso de salud' })).toContainText('No reemplaza la consulta')
+  const subjects = ['Cariología', 'Patología', 'Oclusión y análisis de modelos', 'Historia clínica y normatividad', 'Anestesia']
+  for (const subject of subjects) await expect(page.getByRole('heading', { name: subject, level: 3 })).toBeVisible()
+  for (const subject of subjects.slice(1)) {
+    await page.goto('/')
+    const row = page.locator('.subject-block', { has: page.getByRole('heading', { name: subject, level: 3 }) }).locator('a.topic-row').first()
+    await row.click()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.getByRole('note', { name: 'Aviso de salud' })).toBeVisible()
+    expect(await page.locator('.lesson-body h2').count()).toBeGreaterThan(1)
+    await page.getByRole('tab', { name: 'Practicar' }).click()
+    await page.getByRole('radio').first().check()
+    await page.getByRole('button', { name: 'Comprobar respuesta' }).click()
+    await expect(page.locator('.question-tool .references a').first()).toHaveAttribute('href', /^\/fuentes#/)
+  }
+  await page.goto('/fuentes')
+  expect(await page.locator('.bibliography-entry').count()).toBeGreaterThanOrEqual(9)
+  expect(errors).toEqual([])
+})
+
+test('buscador del catálogo filtra por materia y tema', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('searchbox', { name: 'Buscar un tema' }).fill('anestesia')
+  await expect(page.locator('a.topic-row').first()).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cariología', level: 3 })).toHaveCount(0)
+  await page.getByRole('searchbox', { name: 'Buscar un tema' }).fill('zzzz')
+  await expect(page.getByText('No encontramos ese tema')).toBeVisible()
 })

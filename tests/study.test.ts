@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { answerAttempt, createAttempt, emptyProgress, finishAttempt, parseBackup, recordPractice, score } from '../src/lib/study'
 import { questionSchema, type Question } from '../src/lib/schema'
 import { validateContent } from '../scripts/validate-content'
+import { allQuestions, sources, topics } from '../src/data/curriculum'
+import { subjects } from '../src/data/subjects-meta'
 
 const question: Question = {
   id: 'test', version: 1, topicId: 'test-topic', prompt: 'Pregunta de prueba del motor', difficulty: 'fundamentos',
@@ -13,7 +15,10 @@ const bank = [question, { ...question, id: 'test-2' }]
 
 describe('motor de estudio', () => {
   it('valida el contenido academico', () => {
-    expect(validateContent()).toEqual({ topics: 6, questions: 43, cards: 30, cases: 3 })
+    const totals = validateContent()
+    expect(totals.topics).toBeGreaterThanOrEqual(36)
+    expect(totals.questions).toBeGreaterThanOrEqual(300)
+    expect(totals.cases).toBe(3)
   })
   it('no duplica preguntas y rechaza cantidades imposibles', () => {
     const attempt = createAttempt([...bank, question], 2, 5, 1000)
@@ -67,5 +72,27 @@ describe('motor de estudio', () => {
   it('valida contrato de respuesta correcta', () => {
     expect(questionSchema.safeParse({ ...question, correctOptionId: 'missing' }).success).toBe(false)
     expect(questionSchema.safeParse({ ...question, options: [question.options[0], question.options[0], question.options[1]] }).success).toBe(false)
+  })
+  it('cada tema tiene lección, preguntas y fuentes registradas', () => {
+    for (const topic of topics) {
+      expect(subjects.some(subject => subject.id === topic.subject), `materia de ${topic.id}`).toBe(true)
+      expect(topic.lesson.split(/\s+/).length, `lección corta: ${topic.id}`).toBeGreaterThan(150)
+      expect(topic.references.length, `sin fuentes: ${topic.id}`).toBeGreaterThan(0)
+      expect(allQuestions.filter(question => question.topicId === topic.id).length, `pocas preguntas: ${topic.id}`).toBeGreaterThanOrEqual(6)
+    }
+    for (const subject of subjects) expect(topics.some(topic => topic.subject === subject.id), `materia vacía: ${subject.id}`).toBe(true)
+  })
+  it('cada pregunta cita una fuente con localizador y la respuesta correcta está entre las opciones', () => {
+    for (const question of allQuestions) {
+      expect(question.references.every(reference => sources.some(source => source.id === reference.sourceId) && reference.locator.length > 2), question.id).toBe(true)
+      expect(question.options.filter(option => option.id === question.correctOptionId)).toHaveLength(1)
+      expect(question.options.every(option => option.explanation.length > 5), `explicación de opciones: ${question.id}`).toBe(true)
+    }
+  })
+  it('toda fuente usada por un tema está inventariada en fuentes.json', async () => {
+    const { readFile } = await import('node:fs/promises')
+    const registry = JSON.parse(await readFile('fuentes.json', 'utf8')) as { sources: { id: string }[] }
+    const used = new Set(topics.flatMap(topic => topic.references.map(reference => reference.sourceId)))
+    for (const id of used) expect(registry.sources.some(source => source.id === id), `no inventariada: ${id}`).toBe(true)
   })
 })

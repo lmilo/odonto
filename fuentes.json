@@ -67,6 +67,83 @@
       "reviewStatus": "secciones-consultadas",
       "redistributionPermission": "solo-sintesis-original-y-enlace",
       "notes": "Dental caries (tooth decay) y Prevention; usada para mecanismo y principios preventivos generales"
+    },
+    {
+      "id": "apuntes-resumen-cario",
+      "path": "apuntes-resumen-cario.pdf",
+      "sha256": "dda27ac020944b494ed9ef19e68ba7755032631738d8f4f7eec0d1bd1970a1a0",
+      "title": "Resumen cario (apuntes de clase)",
+      "publicationYear": null,
+      "pages": 31,
+      "reviewStatus": "lectura-parcial-por-texto-extraido",
+      "redistributionPermission": "no-verificado",
+      "notes": "Incorporado 2026-12-10. Solo se usa texto extraíble; imágenes y tablas escaneadas no se leyeron. Autoría y fecha no confirmadas."
+    },
+    {
+      "id": "apuntes-patologia-3",
+      "path": "apuntes-patologia-3.pdf",
+      "sha256": "3d328206a25bf851caf5568c4e160b0ef40b8cac2fb723eab21eb19c59f69cc2",
+      "title": "Resumen de Patología 3 (apuntes de clase)",
+      "publicationYear": null,
+      "pages": 27,
+      "reviewStatus": "lectura-parcial-por-texto-extraido",
+      "redistributionPermission": "no-verificado",
+      "notes": "Incorporado 2026-12-10. Solo se usa texto extraíble; imágenes y tablas escaneadas no se leyeron. Autoría y fecha no confirmadas."
+    },
+    {
+      "id": "apuntes-ajuste-oclusal",
+      "path": "apuntes-ajuste-oclusal.pdf",
+      "sha256": "a3ce30833d8c6bdea41889144e0c82b75199cd8f7246243e1549073b28570617",
+      "title": "Ajuste oclusal (apuntes de clase)",
+      "publicationYear": null,
+      "pages": 61,
+      "reviewStatus": "lectura-parcial-por-texto-extraido",
+      "redistributionPermission": "no-verificado",
+      "notes": "Incorporado 2026-12-10. Solo se usa texto extraíble; imágenes y tablas escaneadas no se leyeron. Autoría y fecha no confirmadas."
+    },
+    {
+      "id": "apuntes-analisis-modelos",
+      "path": "apuntes-analisis-modelos.pdf",
+      "sha256": "886d4f15c5d9425ca063f0b5d1adfb1937a3a0af859e9e311ed07e5fb5d4dd9b",
+      "title": "Análisis de modelos (apuntes de clase)",
+      "publicationYear": null,
+      "pages": 76,
+      "reviewStatus": "lectura-parcial-por-texto-extraido",
+      "redistributionPermission": "no-verificado",
+      "notes": "Incorporado 2026-12-10. Solo se usa texto extraíble; imágenes y tablas escaneadas no se leyeron. Autoría y fecha no confirmadas."
+    },
+    {
+      "id": "apuntes-componentes-hc",
+      "path": "apuntes-componentes-hc.pdf",
+      "sha256": "98d51d8008049787ab06d404bac231d4cb5ba9ffecdc285571731ae5675b3a57",
+      "title": "Componentes de la historia clínica (apuntes de clase)",
+      "publicationYear": null,
+      "pages": 74,
+      "reviewStatus": "lectura-parcial-por-texto-extraido",
+      "redistributionPermission": "no-verificado",
+      "notes": "Incorporado 2026-12-10. Solo se usa texto extraíble; imágenes y tablas escaneadas no se leyeron. Autoría y fecha no confirmadas."
+    },
+    {
+      "id": "presentacion-resolucion-1995",
+      "path": "presentacion-resolucion-1995.pptx",
+      "sha256": "12c82aaa08552cf0e6f0e642db35acede66283218c83cfb4d4d242d46a128a01",
+      "title": "Resolución 1995 de 1999, Capítulo I (presentación de estudiantes)",
+      "publicationYear": null,
+      "slides": 12,
+      "reviewStatus": "lectura-parcial-por-texto-extraido",
+      "redistributionPermission": "no-verificado",
+      "notes": "Incorporado 2026-12-10. Solo se usa texto extraíble; imágenes y tablas escaneadas no se leyeron. Autoría y fecha no confirmadas."
+    },
+    {
+      "id": "apuntes-anestesia-mandibular",
+      "path": "apuntes-anestesia-mandibular.pdf",
+      "sha256": "e8e8358bf3b9b0ae6cc8a636d03db2f0bbc89481746e8f6d982b37a30656c9f7",
+      "title": "Técnicas de anestesia mandibular (documento de clase)",
+      "publicationYear": null,
+      "pages": 5,
+      "reviewStatus": "lectura-parcial-por-texto-extraido",
+      "redistributionPermission": "no-verificado",
+      "notes": "Incorporado 2026-12-10. Solo se usa texto extraíble; imágenes y tablas escaneadas no se leyeron. Autoría y fecha no confirmadas."
     }
   ],
   "linkFiles": [

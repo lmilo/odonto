@@ -6,8 +6,12 @@ dist/
 .env.*
 !.env.example
 *.pdf
+*.pptx
 _fuentes_privadas/
 *.log
 test-results/
 playwright-report/
 .impeccable/review/
+.playwright-mcp/
+PLAN.md
+PREPARACION.md

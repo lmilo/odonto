@@ -7,7 +7,7 @@ assert.equal(registry.schemaVersion, 1, 'Version de inventario no compatible')
 assert.equal(new Set(registry.sources.map(source => source.id)).size, registry.sources.length, 'Fuentes con IDs duplicados')
 const localSources = registry.sources.filter(source => source.path)
 const files = await readdir('.')
-for (const filename of files.filter(file => file.toLowerCase().endsWith('.pdf'))) {
+for (const filename of files.filter(file => /\.(pdf|pptx)$/i.test(file))) {
   assert.ok(localSources.some(source => source.path === filename), `Documento nuevo sin inventariar: ${filename}. Registrar y contrastar antes de publicar.`)
 }
 let checked = 0
@@ -19,7 +19,7 @@ for (const source of [...localSources, ...registry.linkFiles]) {
     checked += 1
   } catch (error) {
     if (error.code !== 'ENOENT') throw error
-    assert.ok(source.path.toLowerCase().endsWith('.pdf'), `Archivo de enlaces faltante: ${source.path}`)
+    assert.ok(/\.(pdf|pptx)$/i.test(source.path), `Archivo de enlaces faltante: ${source.path}`)
   }
 }
 console.log(`Inventario valido: ${registry.sources.length} fuentes, ${checked} archivos locales comprobados. Los PDF privados ausentes no se requieren para desplegar.`)
