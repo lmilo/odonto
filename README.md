@@ -60,7 +60,8 @@ Los PDF fuente no están en el repositorio: el build no los necesita (comprueba 
 
 ## Licencia
 
-Código: [MIT](LICENSE). Licencia del contenido (lecciones y preguntas): por definir por el autor.
+- **Código:** [MIT](LICENSE).
+- **Contenido** (lecciones, preguntas, explicaciones): todos los derechos reservados. Ver [CONTENIDO.md](CONTENIDO.md).
 
 <details>
 <summary>English summary</summary>
@@ -71,6 +72,6 @@ What sets it apart is source traceability: every reading and question cites the 
 
 Stack: Astro 7, React 19, TypeScript, Zod, Vitest, Playwright + axe-core, Netlify, GitHub Actions. Run it with `npm install && npm run dev -- --port 4331`.
 
-Honest status: content comes from class notes of partly unconfirmed authorship (extractable text only), has not been reviewed by a professional, and is educational material that does not replace a dental consultation. Code is MIT; content license pending.
+Honest status: content comes from class notes of partly unconfirmed authorship (extractable text only), has not been reviewed by a professional, and is educational material that does not replace a dental consultation. Code is MIT; content (lessons and questions) is all rights reserved and derives from class notes, see CONTENIDO.md.
 
 </details>
