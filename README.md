@@ -4,7 +4,7 @@ Aplicación web de autoestudio de odontología: lecturas cortas, práctica con e
 
 > **Aviso de salud:** material de divulgación y autoestudio. No reemplaza la consulta con un profesional de la salud ni sirve para diagnosticar o decidir tratamientos.
 
-**Demo:** pendiente de enlazar (despliegue en Netlify a cargo del autor).
+**Demo:** https://odonto-estudio.netlify.app/
 
 | Biblioteca | Lección | Práctica con fuente | Móvil |
 |---|---|---|---|
