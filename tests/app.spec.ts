@@ -129,15 +129,16 @@ test('rutas directas, busqueda y 404 funcionan', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'No encontramos esta página' })).toBeVisible()
 })
 
-test('interfaz responsive, imagenes y accesibilidad en escritorio y celular', async ({ page }) => {
+test('interfaz responsive, imagenes y accesibilidad en escritorio y celular', async ({ browser }, testInfo) => {
+  test.setTimeout(90_000)
   const errors: string[] = []
-  page.on('pageerror', error => errors.push(error.message))
   await mkdir('.impeccable/review', { recursive: true })
   for (const viewport of [{ name: 'desktop', width: 1440, height: 1000 }, { name: 'mobile', width: 390, height: 844 }]) {
-    await page.setViewportSize(viewport)
+    // Contexto nuevo por vista: almacenamiento vacío sin carreras con el guardado de la app.
+    const context = await browser.newContext({ baseURL: testInfo.project.use.baseURL, viewport })
+    const page = await context.newPage()
+    page.on('pageerror', error => errors.push(error.message))
     await page.goto('/')
-    await page.evaluate(key => localStorage.removeItem(key), storageKey)
-    await page.reload()
     await page.evaluate(async () => { await document.fonts.ready })
     await expect(page.getByRole('heading', { name: 'Biblioteca de estudio', level: 1 })).toBeVisible()
     await expect(page.getByText('Empieza por los fundamentos')).toBeVisible()
@@ -164,6 +165,7 @@ test('interfaz responsive, imagenes y accesibilidad en escritorio y celular', as
     await page.getByRole('tab', { name: 'Practicar' }).click()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.screenshot({ path: `.impeccable/review/practice-${viewport.name}.png`, fullPage: true })
+    await context.close()
   }
   expect(errors).toEqual([])
   const files = await readdir('dist', { recursive: true })
